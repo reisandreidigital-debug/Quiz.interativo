@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vulcan Protocol - Faça seu diagnóstico gratuito e descubra como destravar ganhos extremos de massa muscular em 120 dias com o método de treino old school.">
+    <title>PROTOCOLO VULCAN | Diagnóstico de Hipertrofia Extrema</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="retro-theme scanlines">
+    <!-- Efeito de Tela CRT de Tubo -->
+    <div class="crt-overlay"></div>
+    <div class="flicker-overlay"></div>
+
+    <div class="app-container">
+        <!-- CABEÇALHO DO PROTOCOLO (LCD VIBES) -->
+        <header class="retro-header">
+            <div class="header-logo">
+                <span class="glitch" data-text="VULCAN">VULCAN</span>
+                <span class="logo-accent">PROTOCOL</span>
+            </div>
+            
+            <div class="header-status">
+                <div class="status-indicator">
+                    <span class="status-dot pulsing"></span>
+                    <span class="status-text">ANALISADOR ONLINE</span>
+                </div>
+            </div>
+
+            <div class="audio-controls">
+                <button id="soundToggle" class="retro-btn-small" aria-label="Alternar Som">
+                    <svg class="icon-speaker" viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                    </svg>
+                    <span class="sound-status-label">SOM: ON</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- BARRA DE PROGRESSO LCD -->
+        <div class="progress-bar-container" id="progressBarWrapper" style="display: none;">
+            <div class="progress-info">
+                <span class="progress-step-label">DIAGNÓSTICO: ETAPA 1/13</span>
+                <span class="progress-percentage">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBarFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- CONTAINER PRINCIPAL DOS SLIDES -->
+        <main class="quiz-wrapper" id="quizWrapper">
+            
+            <!-- TELA INICIAL (ABERTURA DO QUIZ) -->
+            <section class="step-slide active" id="step-welcome">
+                <div class="welcome-box">
+                    <div class="badge-container">
+                        <span class="neon-badge green-neon">VAGAS LIMITADAS</span>
+                        <span class="neon-badge cyan-neon">MÉTODO PROPRIETÁRIO</span>
+                    </div>
+                    
+                    <h1 class="welcome-title text-focus-in">
+                        QUERO FAZER UM <br><span class="highlight-text text-glow">PROJETO COM VOCÊ.</span>
+                    </h1>
+                    
+                    <p class="welcome-subtitle">
+                        Nossos especialistas <strong>Marcus "Iron" Vane</strong> e <strong>Victor "Titan" Steele</strong> montaram um protocolo de hipertrofia extrema baseado na ciência old school. Responda o diagnóstico rápido para saber se o seu biotipo é qualificado.
+                    </p>
+
+                    <!-- Banner de Especialistas -->
+                    <div class="specialists-poster">
+                        <div class="poster-overlay"></div>
+                        <div class="poster-card vane">
+                            <div class="badge-role">Mestre do Volume</div>
+                            <div class="specialist-name">MARCUS VANE</div>
+                        </div>
+                        <div class="poster-card steele">
+                            <div class="badge-role">Mestre da Simetria</div>
+                            <div class="specialist-name">VICTOR STEELE</div>
+                        </div>
+                    </div>
+
+                    <div class="welcome-action">
+                        <button class="retro-btn-large pulse-btn" onclick="nextStep()">
+                            <span class="btn-text">INICIAR DIAGNÓSTICO</span>
+                            <span class="btn-shadow"></span>
+                        </button>
+                        <div class="action-caption">
+                            <svg viewBox="0 0 24 24" width="14" height="14" style="margin-right: 5px; fill: currentColor;">
+                                <path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm1,15H11V11h2Zm0-8H11V7h2Z"/>
+                            </svg>
+                            Tempo estimado: 2 minutos. Gratuito.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 1: SEGMENTAÇÃO POR GÊNERO -->
+            <section class="step-slide" id="step-gender">
+                <div class="step-content">
+                    <span class="step-caption">Antes de iniciarmos, me conta uma coisa:</span>
+                    <h2 class="step-title">Você é homem ou mulher?</h2>
+                    
+                    <div class="cards-grid gender-grid">
+                        <div class="option-card card-button" onclick="selectGender('homem')">
+                            <div class="card-outline"></div>
+                            <div class="card-image-box">
+                                <svg class="card-svg" viewBox="0 0 100 100">
+                                    <!-- Silhueta Masculina Old School -->
+                                    <defs>
+                                        <linearGradient id="maleGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                            <stop offset="0%" stop-color="#181b22" />
+                                            <stop offset="100%" stop-color="#39ff14" stop-opacity="0.3" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="50" cy="22" r="10" fill="#39ff14" />
+                                    <!-- Traps e Ombros Largos -->
+                                    <path d="M25,48 C25,36 32,32 50,32 C68,32 75,36 75,48 L72,85 C72,85 70,92 50,92 C30,92 28,85 28,85 Z" fill="url(#maleGrad)" stroke="#39ff14" stroke-width="2" />
+                                    <!-- Detalhes musculares estilizados -->
+                                    <path d="M42,42 L58,42 M40,55 L60,55 M45,68 L55,68 M50,32 L50,92" stroke="#39ff14" stroke-width="1" stroke-opacity="0.5" />
+                                </svg>
+                            </div>
+                            <div class="card-label">HOMEM</div>
+                        </div>
+
+                        <div class="option-card card-button" onclick="selectGender('mulher')">
+                            <div class="card-outline"></div>
+                            <div class="card-image-box">
+                                <svg class="card-svg" viewBox="0 0 100 100">
+                                    <!-- Silhueta Feminina Fit -->
+                                    <defs>
+                                        <linearGradient id="femaleGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                            <stop offset="0%" stop-color="#181b22" />
+                                            <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.3" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="50" cy="22" r="9" fill="#00f0ff" />
+                                    <!-- Silhueta ampulheta estruturada -->
+                                    <path d="M32,38 C32,30 38,32 50,32 C62,32 68,30 68,38 C68,48 58,52 58,60 C58,72 65,74 65,85 C65,92 58,92 50,92 C42,92 35,92 35,85 C35,74 42,72 42,60 C42,52 32,48 32,38 Z" fill="url(#femaleGrad)" stroke="#00f0ff" stroke-width="2" />
+                                    <path d="M46,45 L54,45 M45,80 L55,80 M50,32 L50,92" stroke="#00f0ff" stroke-width="1" stroke-opacity="0.5" />
+                                </svg>
+                            </div>
+                            <div class="card-label">MULHER</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 2: FAIXA DE IDADE -->
+            <section class="step-slide" id="step-age">
+                <div class="step-content">
+                    <span class="step-caption">Ajuste de dosagem metabólica:</span>
+                    <h2 class="step-title">Qual é a sua faixa de idade?</h2>
+                    
+                    <div class="cards-grid age-grid">
+                        <div class="option-card small card-button" onclick="selectAge('18-24')">
+                            <div class="card-outline"></div>
+                            <div class="age-number">18-24</div>
+                            <div class="card-label">ANOS</div>
+                        </div>
+                        <div class="option-card small card-button" onclick="selectAge('25-34')">
+                            <div class="card-outline"></div>
+                            <div class="age-number">25-34</div>
+                            <div class="card-label">ANOS</div>
+                        </div>
+                        <div class="option-card small card-button" onclick="selectAge('35-44')">
+                            <div class="card-outline"></div>
+                            <div class="age-number">35-44</div>
+                            <div class="card-label">ANOS</div>
+                        </div>
+                        <div class="option-card small card-button" onclick="selectAge('45+')">
+                            <div class="card-outline"></div>
+                            <div class="age-number">45+</div>
+                            <div class="card-label">ANOS OU MAIS</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 3: CONSTITUIÇÃO FÍSICA ATUAL -->
+            <section class="step-slide" id="step-physique">
+                <div class="step-content">
+                    <span class="step-caption">Análise de ponto de partida:</span>
+                    <h2 class="step-title">Como você descreveria sua constituição física atual?</h2>
+                    
+                    <div class="cards-grid physique-grid">
+                        <div class="option-card wide card-button" onclick="selectPhysique('magro')">
+                            <div class="card-outline"></div>
+                            <div class="card-badge">ECTOMORFO</div>
+                            <div class="card-title-main">Magro</div>
+                            <p class="card-desc">Dificuldade para ganhar peso e massa muscular, metabolismo acelerado.</p>
+                        </div>
+                        
+                        <div class="option-card wide card-button" onclick="selectPhysique('falso-magro')">
+                            <div class="card-outline"></div>
+                            <div class="card-badge">METABOLISMO LENTO</div>
+                            <div class="card-title-main">Falso Magro</div>
+                            <p class="card-desc">Braços e pernas finos, mas com acúmulo de gordura localizada no abdômen.</p>
+                        </div>
+                        
+                        <div class="option-card wide card-button" onclick="selectPhysique('grande')">
+                            <div class="card-outline"></div>
+                            <div class="card-badge">ENDOMORFO</div>
+                            <div class="card-title-main">Tamanho Grande</div>
+                            <p class="card-desc">Estrutura óssea larga, facilidade para ganhar força e massa muscular, mas também gordura.</p>
+                        </div>
+                        
+                        <div class="option-card wide card-button" onclick="selectPhysique('sobrepeso')">
+                            <div class="card-outline"></div>
+                            <div class="card-badge">EXCESSO DE LIPÍDIOS</div>
+                            <div class="card-title-main">Com sobrepeso significativo</div>
+                            <p class="card-desc">Foco principal em queima de gordura visceral mantendo a massa muscular magra.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 4: IDEAL DE SHAPE -->
+            <section class="step-slide" id="step-goal-shape">
+                <div class="step-content">
+                    <span class="step-caption">Projeção estética:</span>
+                    <h2 class="step-title">Qual é o seu ideal de Shape?</h2>
+                    
+                    <div class="cards-grid goal-shape-grid">
+                        <div class="option-card card-button" onclick="selectGoalShape('pouco-volume')">
+                            <div class="card-outline"></div>
+                            <div class="shape-icon">📐</div>
+                            <div class="card-label">Pouco Volume</div>
+                            <div class="shape-sub">Definido e ágil</div>
+                        </div>
+                        
+                        <div class="option-card card-button" onclick="selectGoalShape('tonificado')">
+                            <div class="card-outline"></div>
+                            <div class="shape-icon">⚡</div>
+                            <div class="card-label">Tonificado</div>
+                            <div class="shape-sub">Atlético e estético</div>
+                        </div>
+                        
+                        <div class="option-card card-button" onclick="selectGoalShape('atletico')">
+                            <div class="card-outline"></div>
+                            <div class="shape-icon">💪</div>
+                            <div class="card-label">Atlético</div>
+                            <div class="shape-sub">Denso e definido</div>
+                        </div>
+                        
+                        <div class="option-card card-button" onclick="selectGoalShape('robusto')">
+                            <div class="card-outline"></div>
+                            <div class="shape-icon">👹</div>
+                            <div class="card-label">Robusto</div>
+                            <div class="shape-sub">Foco em volume bruto</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 5: CAPTURA DE NOME -->
+            <section class="step-slide" id="step-name">
+                <div class="step-content">
+                    <div class="announcement-banner">
+                        <div class="announcement-outline"></div>
+                        <span class="lcd-glow-text">AVISO DE SISTEMA:</span>
+                        <p class="announcement-text">“Sua jornada até o seu corpo dos sonhos está prestes a começar!”</p>
+                    </div>
+                    
+                    <h2 class="step-title">Qual é o seu nome?</h2>
+                    
+                    <div class="input-container">
+                        <input type="text" id="userNameInput" class="retro-input" placeholder="Digite seu nome..." autocomplete="given-name">
+                        <div class="input-glow-line"></div>
+                        <span class="error-msg" id="nameError">Por favor, insira seu nome para prosseguir.</span>
+                    </div>
+
+                    <div class="step-action-container">
+                        <button class="retro-btn-large" onclick="submitName()">
+                            <span class="btn-text">CONTINUAR</span>
+                            <span class="btn-shadow"></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 6: TEMPO DE ACADEMIA -->
+            <section class="step-slide" id="step-gym-time">
+                <div class="step-content">
+                    <span class="step-caption" id="gym-time-caption">Certo, [Nome]. Vamos à sua experiência:</span>
+                    <h2 class="step-title">Há quanto tempo você frequenta a academia?</h2>
+                    
+                    <div class="list-options">
+                        <div class="list-option card-button" onclick="selectGymTime('Menos de 6 meses')">
+                            <span class="option-index">A</span>
+                            <span class="option-text">Menos de 6 meses — ainda estou começando</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectGymTime('De 6 meses a 2 anos')">
+                            <span class="option-index">B</span>
+                            <span class="option-text">Entre 6 meses e 2 anos</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectGymTime('De 2 a 5 anos')">
+                            <span class="option-index">C</span>
+                            <span class="option-text">Entre 2 e 5 anos</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectGymTime('Mais de 5 anos')">
+                            <span class="option-index">D</span>
+                            <span class="option-text">Mais de 5 anos</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectGymTime('Nunca treinei')">
+                            <span class="option-index">E</span>
+                            <span class="option-text">Nunca treinei na vida</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 7: FREQUÊNCIA SEMANAL DE TREINO -->
+            <section class="step-slide" id="step-frequency">
+                <div class="step-content">
+                    <span class="step-caption">Estimativa de volume semanal:</span>
+                    <h2 class="step-title">Quantas vezes por semana você vai à academia?</h2>
+                    
+                    <div class="cards-grid frequency-grid">
+                        <div class="option-card small card-button" onclick="selectFrequency('1-2 vezes')">
+                            <div class="card-outline"></div>
+                            <div class="age-number">1-2</div>
+                            <div class="card-label">VEZES/SEMANA</div>
+                        </div>
+                        <div class="option-card small card-button" onclick="selectFrequency('3 vezes')">
+                            <div class="card-outline"></div>
+                            <div class="age-number">3</div>
+                            <div class="card-label">VEZES/SEMANA</div>
+                        </div>
+                        <div class="option-card small card-button" onclick="selectFrequency('4-5 vezes')">
+                            <div class="card-outline"></div>
+                            <div class="age-number">4-5</div>
+                            <div class="card-label">VEZES/SEMANA</div>
+                        </div>
+                        <div class="option-card small card-button" onclick="selectFrequency('6 ou mais')">
+                            <div class="card-outline"></div>
+                            <div class="age-number">6+</div>
+                            <div class="card-label">VEZES/SEMANA</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 8: PRINCIPAL OBSTÁCULO PARA ATINGIR O SHAPE -->
+            <section class="step-slide" id="step-obstacle">
+                <div class="step-content">
+                    <span class="step-caption">Foco no bloqueio biológico:</span>
+                    <h2 class="step-title">Sendo direto: qual dessas situações descreve melhor o que te impede de colocar o shape que você quer?</h2>
+                    
+                    <div class="list-options long-text">
+                        <div class="list-option card-button" onclick="selectObstacle('estagnacao')">
+                            <span class="option-index">A</span>
+                            <div class="option-text-wrapper">
+                                <span class="option-headline">Estagnação Crônica</span>
+                                <span class="option-subtext">“Treino há anos, me dedico, mas o corpo simplesmente parou de responder.”</span>
+                            </div>
+                        </div>
+                        
+                        <div class="list-option card-button" onclick="selectObstacle('genetica')">
+                            <span class="option-index">B</span>
+                            <div class="option-text-wrapper">
+                                <span class="option-headline">Crença Natural / Genética</span>
+                                <span class="option-subtext">“Sou natural e acredito que sem hormônio é quase impossível crescer de verdade.”</span>
+                            </div>
+                        </div>
+                        
+                        <div class="list-option card-button" onclick="selectObstacle('hormonio')">
+                            <span class="option-index">C</span>
+                            <div class="option-text-wrapper">
+                                <span class="option-headline">Uso Sem Resultado</span>
+                                <span class="option-subtext">“Já usei ou uso atalhos/estimulantes, mas os ganhos não vieram como eu esperava.”</span>
+                            </div>
+                        </div>
+                        
+                        <div class="list-option card-button" onclick="selectObstacle('metodo')">
+                            <span class="option-index">D</span>
+                            <div class="option-text-wrapper">
+                                <span class="option-headline">Falta de Direcionamento</span>
+                                <span class="option-subtext">“Sou novo na academia e não sei treinar direito — faço de tudo mas sem direção.”</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 9: PESO ATUAL (COM SLIDER DINÂMICO E TOGGLE KG/LB) -->
+            <section class="step-slide" id="step-weight">
+                <div class="step-content">
+                    <span class="step-caption">Coleta de biomassa:</span>
+                    <h2 class="step-title">Qual é o seu peso atual?</h2>
+                    
+                    <div class="weight-control-panel">
+                        <!-- Mudar unidade de medida -->
+                        <div class="unit-toggle-container">
+                            <span class="unit-label">UNIDADE:</span>
+                            <div class="toggle-switch-wrapper">
+                                <button class="switch-btn active" id="unit-kg" onclick="setWeightUnit('kg')">KG</button>
+                                <button class="switch-btn" id="unit-lb" onclick="setWeightUnit('lb')">LB</button>
+                            </div>
+                        </div>
+
+                        <!-- Display de Peso LCD -->
+                        <div class="lcd-weight-display">
+                            <span class="lcd-number" id="weightDisplayValue">70</span>
+                            <span class="lcd-unit" id="weightDisplayUnit">kg</span>
+                        </div>
+
+                        <!-- O Slider Régua Horizontal -->
+                        <div class="slider-wrapper">
+                            <div class="slider-ticks">
+                                <span>|</span><span>|</span><span>|</span><span>|</span><span>|</span>
+                                <span class="mid-tick">|</span>
+                                <span>|</span><span>|</span><span>|</span><span>|</span><span>|</span>
+                            </div>
+                            <input type="range" id="weightSlider" min="40" max="250" value="70" class="retro-slider" oninput="updateWeightDisplay(this.value)">
+                            <div class="slider-caption">Arraste para ajustar</div>
+                        </div>
+                    </div>
+
+                    <div class="step-action-container">
+                        <button class="retro-btn-large" onclick="submitWeight()">
+                            <span class="btn-text">CONTINUAR</span>
+                            <span class="btn-shadow"></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 10: META DE GANHO DE MASSA / PERDA -->
+            <section class="step-slide" id="step-goal-amount">
+                <div class="step-content">
+                    <span class="step-caption" id="goal-amount-caption">Definição do Alvo:</span>
+                    <h2 class="step-title" id="goal-amount-title">Quantos quilos de massa você quer ganhar?</h2>
+                    
+                    <div class="cards-grid age-grid" id="goal-amount-options-container">
+                        <!-- Será preenchido dinamicamente via JS com base no biotipo (ganho de massa ou perda de peso) -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 11: ALIMENTAÇÃO ATUAL -->
+            <section class="step-slide" id="step-nutrition">
+                <div class="step-content">
+                    <span class="step-caption">Diagnóstico nutricional:</span>
+                    <h2 class="step-title">Como você descreveria sua alimentação hoje?</h2>
+                    
+                    <div class="list-options text-only">
+                        <div class="list-option card-button" onclick="selectNutrition('sem-criterio')">
+                            <span class="option-index">A</span>
+                            <span class="option-text">Como sem critério — não sigo nenhum plano alimentar</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectNutrition('sem-estrategia')">
+                            <span class="option-index">B</span>
+                            <span class="option-text">Tento comer bem e limpo, mas sem estratégia ou macros definidos</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectNutrition('sem-resultado')">
+                            <span class="option-index">C</span>
+                            <span class="option-text">Sigo uma dieta regrada, mas não vejo resultado proporcional ao esforço</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectNutrition('estruturado')">
+                            <span class="option-index">D</span>
+                            <span class="option-text">Tenho acompanhamento estruturado com nutricionista esportivo</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 12: USO DE SUPLEMENTAÇÃO -->
+            <section class="step-slide" id="step-supplement">
+                <div class="step-content">
+                    <span class="step-caption">Mapeamento de catalisadores:</span>
+                    <h2 class="step-title">Você usa suplementação atualmente?</h2>
+                    
+                    <div class="list-options text-only">
+                        <div class="list-option card-button" onclick="selectSupplement('nenhum')">
+                            <span class="option-index">1</span>
+                            <span class="option-text">Não uso nenhum tipo de suplemento</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectSupplement('basico')">
+                            <span class="option-index">2</span>
+                            <span class="option-text">Uso apenas o básico — whey protein e creatina</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectSupplement('sem-protocolo')">
+                            <span class="option-index">3</span>
+                            <span class="option-text">Uso vários suplementos, mas sem um protocolo definido de horários</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectSupplement('estruturado')">
+                            <span class="option-index">4</span>
+                            <span class="option-text">Sigo um protocolo estruturado e personalizado de suplementação</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 13: SONO E RECUPERAÇÃO -->
+            <section class="step-slide" id="step-sleep">
+                <div class="step-content">
+                    <span class="step-caption">Janela de síntese proteica:</span>
+                    <h2 class="step-title">Como está seu sono e sua recuperação entre os treinos?</h2>
+                    
+                    <div class="list-options text-only">
+                        <div class="list-option card-button" onclick="selectSleep('mal')">
+                            <span class="option-index">A</span>
+                            <span class="option-text">Durmo mal e acordo cansado com bastante frequência</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectSleep('regular')">
+                            <span class="option-index">B</span>
+                            <span class="option-text">Durmo em torno de 6 horas, sinto que poderia melhorar</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectSleep('bom')">
+                            <span class="option-index">C</span>
+                            <span class="option-text">Durmo bem, entre 7 e 8 horas por noite</span>
+                        </div>
+                        <div class="list-option card-button" onclick="selectSleep('excelente')">
+                            <span class="option-index">D</span>
+                            <span class="option-text">Sono impecável e sinto recuperação total de energia entre treinos</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 14: TELA DE PROCESSAMENTO / ANÁLISE -->
+            <section class="step-slide" id="step-processing">
+                <div class="processing-container">
+                    <h2 class="processing-title glitch-slow" id="processingMainTitle">COMPILANDO PERFIL METABÓLICO...</h2>
+                    
+                    <div class="terminal-box">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">vulcan_analyzer.sys</span>
+                        </div>
+                        <div class="terminal-body" id="terminalLog">
+                            <p class="log-line">> Iniciando varredura biométrica...</p>
+                        </div>
+                    </div>
+
+                    <div class="loader-wrapper">
+                        <div class="loader-percentage" id="loaderPercent">0%</div>
+                        <div class="loader-bar-lcd">
+                            <div class="loader-fill" id="loaderBarFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Depoimentos e antes/depois rolando abaixo para reter o lead -->
+                    <div class="social-proof-processing">
+                        <p class="proof-headline">Veja abaixo feedbacks reais do protocolo:</p>
+                        
+                        <div class="testimonials-carousel" id="carouselWrapper">
+                            <div class="carousel-track" id="carouselTrack">
+                                <!-- Slides de Prova Social -->
+                                <div class="carousel-slide-item">
+                                    <div class="proof-card">
+                                        <div class="proof-header">
+                                            <span class="proof-user">Rodrigo S. (Ex-Magro)</span>
+                                            <span class="proof-badge">+11.4kg</span>
+                                        </div>
+                                        <p class="proof-text">"Sempre fui ectomorfo extremo. O Vulcan mudou completamente a forma de contrair o músculo. Ganhei 11kg de massa densa!"</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide-item">
+                                    <div class="proof-card">
+                                        <div class="proof-header">
+                                            <span class="proof-user">Lucas M. (Ex-Falso Magro)</span>
+                                            <span class="proof-badge">Gordura: -8% | Massa: +6kg</span>
+                                        </div>
+                                        <p class="proof-text">"Treinava há 3 anos sem resultado. Ao ajustar para a metodologia de contração máxima, a gordura da barriga sumiu."</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide-item">
+                                    <div class="proof-card">
+                                        <div class="proof-header">
+                                            <span class="proof-user">Felipe K. (Platô Superado)</span>
+                                            <span class="proof-badge">Quebrou Platô</span>
+                                        </div>
+                                        <p class="proof-text">"Achei que meu limite genético natural tinha chegado. O Vulcan me mostrou que meu erro era a mecânica do treino."</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-dots" id="carouselDots"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 15: CAPTURA DE WHATSAPP -->
+            <section class="step-slide" id="step-capture">
+                <div class="step-content">
+                    <div class="capture-badge">
+                        <span class="pulsing-red-dot"></span>
+                        FINALIZANDO PROTOCOLO PERSONALIZADO
+                    </div>
+                    
+                    <h2 class="step-title headline-large">Digite o seu WhatsApp para receber o seu Protocolo de Treino Individualizado</h2>
+                    
+                    <p class="capture-subtitle">Nós calculamos seus dados. O relatório detalhado com a divisão de treinos old school será enviado diretamente no seu número.</p>
+
+                    <div class="input-container">
+                        <div class="input-prefix-icon">📞</div>
+                        <input type="tel" id="userWhatsappInput" class="retro-input padding-left" placeholder="Digite seu WhatsApp..." autocomplete="tel">
+                        <div class="input-glow-line"></div>
+                        <span class="error-msg" id="whatsappError">Por favor, insira um número de WhatsApp válido.</span>
+                    </div>
+
+                    <!-- Prova social de captura -->
+                    <div class="capture-social-proof">
+                        <div class="proof-stat">
+                            <span class="stat-number">+37.000</span>
+                            <span class="stat-desc">protocolos gerados com sucesso</span>
+                        </div>
+                    </div>
+
+                    <div class="step-action-container">
+                        <button class="retro-btn-large pulse-btn" id="submitWhatsappBtn" onclick="submitWhatsapp()">
+                            <span class="btn-text">GERAR RESULTADO AGORA ➔</span>
+                            <span class="btn-shadow"></span>
+                        </button>
+                    </div>
+
+                    <div class="privacy-notice">
+                        🔒 Respeitamos sua privacidade e usamos seus dados apenas de acordo com a nossa <a href="#" onclick="alert('Políticas de Privacidade: Seus dados estão criptografados.'); return false;">Política de privacidade</a>.
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 16: RESULTADO PERSONALIZADO E PRÉ-VENDA -->
+            <section class="step-slide" id="step-result">
+                <div class="result-container">
+                    <div class="result-header">
+                        <span class="success-badge animate-blink">DIAGNÓSTICO COMPLETO</span>
+                        <h2 class="result-headline" id="resultHeadlineName">Parabéns, João!</h2>
+                        <h3 class="result-subheadline" id="resultSubHeadlinePromise">Identificamos que seu corpo tem potencial para ganhar de 5 a 12kg de massa muscular nos próximos 120 dias.</h3>
+                    </div>
+
+                    <!-- Gráfico Comparativo Dinâmico (SVG/CSS Animado) -->
+                    <div class="chart-box">
+                        <div class="chart-title">PROJEÇÃO DE EVOLUÇÃO (120 DIAS)</div>
+                        <div class="chart-canvas-container">
+                            <!-- SVG Gráfico Customizado -->
+                            <svg class="custom-chart" viewBox="0 0 400 220" id="resultChart">
+                                <!-- Grid Lines -->
+                                <line x1="40" y1="20" x2="380" y2="20" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                <line x1="40" y1="65" x2="380" y2="65" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                <line x1="40" y1="110" x2="380" y2="110" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                <line x1="40" y1="155" x2="380" y2="155" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                <line x1="40" y1="180" x2="380" y2="180" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+                                <line x1="40" y1="20" x2="40" y2="180" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+                                
+                                <!-- Eixos Labels -->
+                                <text x="15" y="25" fill="#888" font-size="10" font-family="Orbitron">MAX</text>
+                                <text x="15" y="105" fill="#888" font-size="10" font-family="Orbitron">MID</text>
+                                <text x="15" y="180" fill="#888" font-size="10" font-family="Orbitron">MIN</text>
+                                
+                                <text x="40" y="200" fill="#888" font-size="9" font-family="Orbitron">DIA 0</text>
+                                <text x="150" y="200" fill="#888" font-size="9" font-family="Orbitron">DIA 30</text>
+                                <text x="260" y="200" fill="#888" font-size="9" font-family="Orbitron">DIA 90</text>
+                                <text x="360" y="200" fill="#888" font-size="9" font-family="Orbitron">DIA 120</text>
+
+                                <!-- Linha 1: Treino Genérico (Plateau) -->
+                                <path id="genericPath" d="M 40 180 L 150 160 L 260 155 L 370 155" fill="none" stroke="#ff3838" stroke-width="3" stroke-dasharray="4" />
+                                
+                                <!-- Linha 2: Protocolo Vulcan (Crescimento) -->
+                                <path id="vulcanPath" d="M 40 180 Q 150 150 260 90 T 370 30" fill="none" stroke="#39ff14" stroke-width="5" class="glow-line" />
+                                
+                                <!-- Pontos de destaque e anotações -->
+                                <circle cx="370" cy="155" r="5" fill="#ff3838" />
+                                <circle cx="370" cy="30" r="6" fill="#39ff14" class="pulsing-point" />
+
+                                <!-- Legendas -->
+                                <text x="210" y="145" fill="#ff3838" font-size="9" font-weight="bold" font-family="Montserrat">Treino Comum (Platô)</text>
+                                <text x="190" y="50" fill="#39ff14" font-size="10" font-weight="bold" font-family="Montserrat" class="chart-glow-text">PROTOCOLO VULCAN ➔</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Quebra de crença -->
+                    <div class="belief-breaker-box">
+                        <div class="breaker-outline"></div>
+                        <h4 class="breaker-title">A VERDADE QUE NÃO TE CONTAM:</h4>
+                        <p class="breaker-text" id="resultBreakerText">
+                            O problema do seu ganho de peso não é a sua genética de ectomorfo. Não é a falta de hormônio sintético. É a falta de <strong>tensão mecânica old school aplicada</strong> nas fibras corretas. Sem uma divisão ideal de volume, você apenas gasta energia à toa.
+                        </p>
+                    </div>
+
+                    <!-- Apresentação do Produto -->
+                    <div class="product-pitch">
+                        <h3>CONHEÇA O METODOLOGIA VULCAN PROTOCOL</h3>
+                        <p>O <strong>Vulcan Protocol</strong> é o método de periodização de hipertrofia extrema desenvolvido pelos especialistas <strong>Marcus Vane</strong> e <strong>Victor Steele</strong>. Não é uma ficha de treino comum, é um ecossistema de estímulos mecânicos criado para burlar a estagnação natural.</p>
+                    </div>
+
+                    <!-- Três Bullets de Reforço com SVGs de Ícones -->
+                    <div class="bullets-container">
+                        <div class="bullet-item">
+                            <div class="bullet-icon green">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm-2,15L5,12l1.41-1.41L10,14.17l7.59-7.59L19,8Z" />
+                                </svg>
+                            </div>
+                            <div class="bullet-content">
+                                <h4 id="bullet-title-1">Evolução Acelerada Garantida</h4>
+                                <p id="bullet-desc-1">Sua estrutura tem o potencial metabólico de alcançar o resultado almejado de ganho em até 120 dias de forma limpa.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bullet-item">
+                            <div class="bullet-icon cyan">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm-2,15L5,12l1.41-1.41L10,14.17l7.59-7.59L19,8Z" />
+                                </svg>
+                            </div>
+                            <div class="bullet-content">
+                                <h4>Mecanismo Único de Tensão Estriada</h4>
+                                <p>Esqueça os treinos repetitivos e genéricos das academias comerciais. Nossas técnicas forçam o recrutamento das fibras musculares mais profundas.</p>
+                            </div>
+                        </div>
+
+                        <div class="bullet-item">
+                            <div class="bullet-icon yellow">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm-2,15L5,12l1.41-1.41L10,14.17l7.59-7.59L19,8Z" />
+                                </svg>
+                            </div>
+                            <div class="bullet-content">
+                                <h4>Periodização Científica Sem Atalhos</h4>
+                                <p>Os 6 pilares do Vulcan ajustam a intensidade do treino, dieta e recuperação para garantir que seu corpo não atinja nenhum platô de estagnação.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Principal -->
+                    <div class="result-action">
+                        <p class="final-question">VOCÊ ESTÁ PRONTO PARA FINALMENTE COLOCAR UM SHAPE DE RESPEITO?</p>
+                        <button class="retro-btn-large green-glow-btn pulse-btn" onclick="redirectToSales()">
+                            <span class="btn-text">SIM, QUERO MEU PROTOCOLO AGORA! ➔</span>
+                            <span class="btn-shadow"></span>
+                        </button>
+                        <span class="secure-checkout-label">🔒 Acesso imediato no próximo passo</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- RODAPÉ RETRÔ -->
+        <footer class="retro-footer">
+            <p>© 2026 VULCAN PROTOCOL INC. TODOS OS DIREITOS RESERVADOS.</p>
+            <p class="footer-fineprint">Os resultados variam de indivíduo para indivíduo com base na consistência dos treinos e padrão genético. Consulte seu médico antes de iniciar atividades físicas intensas.</p>
+        </footer>
+    </div>
+
+    <!-- Script principal -->
+    <script src="app.js"></script>
+</body>
+</html>

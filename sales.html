@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vulcan Protocol - O método definitivo de treino old school de Marcus Vane e Victor Steele. Recrute mais fibras, quebre a estagnação e conquiste o shape de respeito.">
+    <title>VULCAN PROTOCOL | Página de Vendas Oficial</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sales-style.css">
+</head>
+<body class="retro-theme scanlines">
+    <!-- CRT screen overlay -->
+    <div class="crt-overlay"></div>
+    <div class="flicker-overlay"></div>
+
+    <!-- BANNER DE PERSONALIZAÇÃO FLUTUANTE -->
+    <div class="sales-alert-banner" id="personalizedBanner" style="display: none;">
+        <span class="banner-alert-dot"></span>
+        <span class="banner-alert-text" id="personalizedBannerText">João, seu protocolo personalizado está reservado! Conclua sua inscrição abaixo.</span>
+    </div>
+
+    <div class="app-container sales-page">
+        <!-- HEADER -->
+        <header class="retro-header">
+            <div class="header-logo">
+                <span class="glitch" data-text="VULCAN">VULCAN</span>
+                <span class="logo-accent">PROTOCOL</span>
+            </div>
+            
+            <div class="header-status">
+                <div class="status-indicator">
+                    <span class="status-dot pulsing"></span>
+                    <span class="status-text">OFERTA ATIVA: 15:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="sales-hero">
+            <span class="neon-badge green-neon hero-badge">MÉTODO DE HIPERTROFIA TESTADO</span>
+            
+            <h1 class="hero-headline">
+                O MÉTODO DE TREINO DE <span class="highlight-text">MARCUS VANE</span> E <span class="highlight-text">VICTOR STEELE</span> QUE VAI TRANSFORMAR O SEU FÍSICO EM 120 DIAS
+            </h1>
+            
+            <p class="hero-subheadline">
+                Chega de ir pra academia e não ver resultados. Descubra a mecânica de contração muscular profunda e periodização não-linear que recruta até 45% mais fibras sem precisar de hormônios.
+            </p>
+
+            <!-- SIMULADO VSL PLAYER (INTERATIVO) -->
+            <div class="vsl-container" id="vslPlayer">
+                <div class="vsl-thumbnail" id="vslThumbnail">
+                    <div class="vsl-overlay"></div>
+                    <button class="vsl-play-btn" onclick="startMockVSL()">
+                        <span class="play-triangle"></span>
+                    </button>
+                    <div class="vsl-meta">
+                        <span class="vsl-duration">🔊 CLIQUE PARA ASSISTIR A VSL</span>
+                    </div>
+                </div>
+                <div class="vsl-active-video" id="vslActiveVideo" style="display: none;">
+                    <div class="vsl-header-playing">
+                        <span>● EXECUTANDO VSL EXCLUSIVA...</span>
+                        <span id="vslTimer">10:00</span>
+                    </div>
+                    <div class="vsl-visualizer">
+                        <div class="sound-wave">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="vsl-caption" id="vslCaption">Apresentando os pilares de contração old school...</div>
+                    </div>
+                    <div class="vsl-controls">
+                        <div class="vsl-progress-track">
+                            <div class="vsl-progress-fill" id="vslProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Inicial -->
+            <div class="hero-action">
+                <button class="retro-btn-large green-glow-btn pulse-btn" onclick="scrollToCheckout()">
+                    <span class="btn-text">SIM! QUERO MEU PROTOCOLO AGORA!</span>
+                    <span class="btn-shadow"></span>
+                </button>
+                <p class="action-subcaption">⚡ Liberação instantânea pós-confirmação</p>
+            </div>
+        </section>
+
+        <!-- PROVA SOCIAL: COMPARAÇÕES ANTES E DEPOIS INTERATIVAS -->
+        <section class="sales-proof">
+            <h2 class="section-title">RESULTADOS REAIS DE QUEM COLOCOU O PROTOCOLO EM PRÁTICA</h2>
+            
+            <!-- Slider Comparativo Interativo de Imagens antes/depois -->
+            <div class="before-after-widget">
+                <div class="ba-container" id="baContainer">
+                    <!-- Imagem "Depois" (Fundo) -->
+                    <div class="ba-side ba-after">
+                        <div class="ba-svg-holder after-bg">
+                            <svg viewBox="0 0 300 350" class="ba-vector">
+                                <rect width="100%" height="100%" fill="#13171f"/>
+                                <text x="50%" y="40" fill="#39ff14" font-size="14" font-family="Orbitron" text-anchor="middle" font-weight="900">DEPOIS DO PROTOCOLO</text>
+                                <!-- Silhueta musculosa -->
+                                <path d="M150,100 C150,85 160,80 150,60 C140,80 150,85 150,100 Z" fill="#39ff14" opacity="0.3"/>
+                                <path d="M100,160 C80,140 100,120 150,120 C200,120 220,140 200,160 L190,300 C190,310 180,320 150,320 C120,320 110,310 110,300 Z" fill="none" stroke="#39ff14" stroke-width="4"/>
+                                <!-- Detalhes de definição extrema -->
+                                <path d="M130,150 L170,150 M120,190 L180,190 M125,230 L175,230 M135,270 L165,270 M150,120 L150,320" stroke="#39ff14" stroke-width="2"/>
+                                <text x="50%" y="300" fill="#39ff14" font-size="28" font-family="Orbitron" text-anchor="middle" font-weight="900" id="baAfterMetric">+12.4 kg</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Imagem "Antes" (Sobreposta com largura dinâmica) -->
+                    <div class="ba-side ba-before" id="baBeforeSide">
+                        <div class="ba-svg-holder">
+                            <svg viewBox="0 0 300 350" class="ba-vector">
+                                <rect width="100%" height="100%" fill="#090a0d"/>
+                                <text x="50%" y="40" fill="#ff3333" font-size="14" font-family="Orbitron" text-anchor="middle" font-weight="900">ANTES (TREINO GENÉRICO)</text>
+                                <!-- Silhueta fina e sem definição -->
+                                <path d="M120,160 C110,140 120,135 150,135 C180,135 190,140 180,160 L175,300 C175,310 165,315 150,315 C135,315 125,310 125,300 Z" fill="none" stroke="#ff3333" stroke-width="2"/>
+                                <text x="50%" y="300" fill="#ff3333" font-size="22" font-family="Orbitron" text-anchor="middle" font-weight="900">ECTOMORFO</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Linha divisória e alça de arrastar -->
+                    <div class="ba-handle" id="baHandle">
+                        <div class="handle-arrow-left">◀</div>
+                        <div class="handle-line"></div>
+                        <div class="handle-arrow-right">▶</div>
+                    </div>
+                </div>
+                <div class="ba-instructions">Arraste a barra central para comparar a evolução</div>
+            </div>
+
+            <!-- Depoimentos adicionais em grade -->
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="user-name">Rodrigo Silveira, 27 anos</span>
+                        <span class="user-badge green">ECTOMORFO</span>
+                    </div>
+                    <p class="review-body">“Sempre tive vergonha de ir para a academia por ser muito magro. Tentei de tudo, mas só o Vulcan me deu resultado. Ganhei 11kg de músculo puro e meus braços finalmente ganharam volume.”</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="user-name">Lucas Mello, 33 anos</span>
+                        <span class="user-badge yellow">FALSO MAGRO</span>
+                    </div>
+                    <p class="review-body">“Eu tinha aquela famosa gordura na lateral do abdômen que não sumia por nada. Ajustando os estímulos conforme a planilha dos especialistas, eliminei a barriga e meu peitoral expandiu.”</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENTAÇÃO -->
+        <section class="sales-segmentation">
+            <h2 class="section-title">ESTE PROTOCOLO É EXCLUSIVAMENTE PARA VOCÊ QUE:</h2>
+            
+            <div class="segments-list">
+                <div class="segment-item">
+                    <span class="segment-icon">❌</span>
+                    <div class="segment-info">
+                        <h3>Está preso no mesmo peso há meses</h3>
+                        <p>Se você treina, treina e seu corpo simplesmente parou de evoluir, você está no famoso platô adaptativo. Nós vamos quebrá-lo.</p>
+                    </div>
+                </div>
+
+                <div class="segment-item">
+                    <span class="segment-icon">❌</span>
+                    <div class="segment-info">
+                        <h3>Acredita que sem hormônios é impossível ter shape</h3>
+                        <p>Nós provamos com ciência de biomecânica que 90% dos naturais não crescem porque treinam de forma fofa ou com volume inadequado.</p>
+                    </div>
+                </div>
+
+                <div class="segment-item">
+                    <span class="segment-icon">❌</span>
+                    <div class="segment-info">
+                        <h3>Tem pouco tempo disponível para treinar</h3>
+                        <p>Chega de ficar 2 horas na academia fazendo séries infinitas. Nossas sessões duram 45 minutos de alta densidade old school.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INIMIGO CENTRAL (QUEBRA DE OBJEÇÃO) -->
+        <section class="central-enemy-box">
+            <div class="enemy-outline"></div>
+            <h2 class="enemy-title">O INIMIGO DO SEU SHAPE NÃO É A GENÉTICA. É A FICHA DE TREINO COMUM.</h2>
+            <p class="enemy-text">
+                Nas academias comerciais convencionais, os instrutores dão a mesma ficha repetitiva de 3 de 10 para todos. O seu corpo se adapta a isso em menos de 14 dias! <br><br>
+                O <strong>Vulcan Protocol</strong> utiliza o mecanismo único de <strong>Choque de Tensão Estriada</strong>. Nós mudamos o ângulo de torque, a cadência e o tempo de repouso de forma sistematizada a cada semana para que as suas fibras musculares nunca se acostumem.
+            </p>
+        </section>
+
+        <!-- PILARES DO MÉTODO -->
+        <section class="sales-method">
+            <h2 class="section-title">CONHEÇA OS 6 PILARES DO VULCAN PROTOCOL</h2>
+            
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-num">01</div>
+                    <h3>Biomecânica de Choque</h3>
+                    <p>Mecânica de contração ajustada para máximo recrutamento de fibras do tipo II.</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-num">02</div>
+                    <h3>Periodização Não-Linear</h3>
+                    <p>Ondulação sistemática de cargas e repetições para evitar o platô muscular.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">03</div>
+                    <h3>Nutrição Anabólica</h3>
+                    <p>Guia de macros adaptado ao seu peso para garantir superávit calórico limpo.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">04</div>
+                    <h3>Recuperação Sistemática</h3>
+                    <p>Técnicas de sono e repouso ativo para otimização da síntese proteica.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">05</div>
+                    <h3>Suplementação Estruturada</h3>
+                    <p>O protocolo com o que realmente funciona, nas doses exatas para acelerar os ganhos.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">06</div>
+                    <h3>Mindset Hardcore</h3>
+                    <p>A mentalidade necessária para treinar com intensidade real e consistência inabalável.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- A OFERTA (CHECKOUT BOX RETRÔ PREMIUM) -->
+        <section class="checkout-section" id="checkout">
+            <div class="checkout-box">
+                <div class="checkout-badge">PROPOSTA DE PROJETO</div>
+                
+                <h2 class="checkout-title">ACESSO COMPLETO AO VULCAN PROTOCOL</h2>
+                
+                <p class="checkout-intro">Entre hoje para o Vulcan e receba o kit completo de transformação de shape:</p>
+                
+                <ul class="checkout-bullets">
+                    <li>🟢 <strong>Planilha de Treinos Old School:</strong> Divisão exata de exercícios, séries, repetições e cadência de Marcus Vane e Victor Steele.</li>
+                    <li>🟢 <strong>Manual de Nutrição Vulcan:</strong> Protocolo nutricional para hipertrofia acelerada.</li>
+                    <li>🟢 <strong>Guia de Suplementação Eficiente:</strong> Sem desperdício de dinheiro com suplemento inútil.</li>
+                    <li>🟢 <strong>Calculadora de Macros Interactiva:</strong> Saiba exatamente quanto comer por dia.</li>
+                    <li>🟢 <strong>Acesso à Comunidade de Ferro:</strong> Grupo privado para compartilhar evolução e tirar dúvidas.</li>
+                </ul>
+
+                <!-- Preço e CTA -->
+                <div class="pricing-card">
+                    <div class="price-original">R$ 297,00</div>
+                    <div class="price-current">
+                        <span class="price-value">R$ 97,00</span>
+                        <span class="price-cents">À VISTA</span>
+                    </div>
+                    <p class="price-installment">Ou em até 12x de <strong style="color:var(--neon-green)">R$ 9,68</strong></p>
+                </div>
+
+                <button class="retro-btn-large green-glow-btn pulse-btn" onclick="triggerMockPurchase()">
+                    <span class="btn-text">QUERO MEU PROTOCOLO AGORA! ➔</span>
+                    <span class="btn-shadow"></span>
+                </button>
+
+                <div class="checkout-guarantees">
+                    <span>🛡️ Garantia incondicional de 7 dias</span>
+                    <span>🔒 Compra 100% segura</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ (PERGUNTAS FREQUENTES INTERATIVAS) -->
+        <section class="faq-section">
+            <h2 class="section-title">PERGUNTAS FREQUENTES</h2>
+            
+            <div class="faq-list">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>O protocolo serve para iniciantes?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! O Vulcan Protocol possui periodizações específicas para quem está começando na musculação, ensinando a biomecânica correta desde o dia 0 para evitar lesões e acelerar os primeiros ganhos.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Preciso de suplementos caros?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutamente não. Nós defendemos que 90% dos resultados vêm de comida de verdade e treino intenso. Indicamos apenas a creatina e o whey protein básico caso precise bater metas de proteínas diárias.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Como recebo o acesso?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O acesso é enviado no seu e-mail e WhatsApp cadastrado imediatamente após a confirmação do pagamento. Você receberá suas credenciais para acessar a plataforma oficial de membros.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>E se eu não gostar?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Você tem 7 dias de garantia incondicional. Se por qualquer motivo achar que o método de Marcus Vane e Victor Steele não é para você, basta enviar um e-mail para receber todo o seu dinheiro de volta sem enrolação.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="retro-footer">
+            <p>© 2026 VULCAN PROTOCOL INC. TODOS OS DIREITOS RESERVADOS.</p>
+            <p class="footer-fineprint">Seus dados estão protegidos sob protocolos rígidos de segurança. Os resultados podem variar conforme esforço pessoal.</p>
+        </footer>
+    </div>
+
+    <!-- Script de Lógica de Vendas -->
+    <script>
+        // --- PARSE PARÂMETROS DA URL PARA PERSONALIZAÇÃO ---
+        const urlParams = new URLSearchParams(window.location.search);
+        const nameVal = urlParams.get('name');
+        const goalVal = urlParams.get('goal');
+        const weightVal = urlParams.get('weight');
+
+        // Se houver nome, exibe banner personalizado no topo
+        if (nameVal) {
+            const banner = document.getElementById('personalizedBanner');
+            const text = document.getElementById('personalizedBannerText');
+            banner.style.display = 'flex';
+            text.innerHTML = `⚠️ <strong style="color:var(--neon-green)">${nameVal}</strong>, seu protocolo para <strong style="color:var(--neon-cyan)">${goalVal || 'ganhar massa'}</strong> está reservado! Garanta seu desconto nas próximas 15:00 minutos.`;
+            
+            // Personaliza o valor do Before/After com a meta do usuário
+            const baMetric = document.getElementById('baAfterMetric');
+            if (goalVal && baMetric) {
+                baMetric.textContent = '+' + goalVal.replace(/\D/g, "") + ' kg';
+                if (!goalVal.includes('kg')) {
+                     baMetric.textContent = '+' + goalVal;
+                }
+            }
+        }
+
+        // --- SISTEMA DE SINAL MOCK VSL ---
+        let vslInterval = null;
+        function startMockVSL() {
+            // Inicializa áudio e toca som de click
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } catch(e){}
+
+            // Esconde thumbnail e exibe painel ativo
+            document.getElementById('vslThumbnail').style.display = 'none';
+            document.getElementById('vslActiveVideo').style.display = 'block';
+
+            // Legendas que simulam a VSL rodando
+            const captions = [
+                "Bem-vindo ao Vulcan Protocol. Eu sou o especialista Marcus Vane...",
+                "E eu sou o Victor Steele. Se você treina há meses e seu corpo não muda...",
+                "O erro clássico é o excesso de volume e a falta de tensão profunda.",
+                "Academias normais prescrevem fichas iguais para todos, levando ao platô.",
+                "Com a periodização não-linear do Vulcan, recrute até 45% mais fibras...",
+                "Veja os resultados do nosso aluno Rodrigo: ganho de 11kg limpos...",
+                "E o Lucas, que eliminou a gordura abdominal e tonificou em 12 semanas...",
+                "O método científico old school agora está acessível para você hoje.",
+                "Não precisa de hormônios. Precisa de método. Clique no botão abaixo...",
+                "Garanta sua vaga com 70% de desconto e mude seu físico para sempre!"
+            ];
+
+            let count = 0;
+            let percent = 0;
+            const captionEl = document.getElementById('vslCaption');
+            const timerEl = document.getElementById('vslTimer');
+            const fillEl = document.getElementById('vslProgressFill');
+
+            vslInterval = setInterval(() => {
+                percent += 1;
+                fillEl.style.width = percent + '%';
+
+                // Atualiza legenda a cada 5% de progresso
+                const captionIdx = Math.floor((percent / 100) * captions.length);
+                if (captions[captionIdx]) {
+                    captionEl.textContent = captions[captionIdx];
+                }
+
+                // Simula cronômetro regressivo
+                const totalSeconds = 600 - Math.floor(percent * 6);
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (percent >= 100) {
+                    clearInterval(vslInterval);
+                    captionEl.textContent = "Assista o vídeo e garanta sua oferta especial abaixo.";
+                }
+            }, 300); // 30 segundos totais de demonstração
+        }
+
+        // --- SLIDER INTERATIVO ANTES/DEPOIS (BEFORE/AFTER) ---
+        const baContainer = document.getElementById('baContainer');
+        const baBeforeSide = document.getElementById('baBeforeSide');
+        const baHandle = document.getElementById('baHandle');
+
+        function updateSlider(xPosition) {
+            const rect = baContainer.getBoundingClientRect();
+            let offsetX = xPosition - rect.left;
+            offsetX = Math.max(0, Math.min(rect.width, offsetX));
+            
+            const percentage = (offsetX / rect.width) * 100;
+            baBeforeSide.style.width = percentage + '%';
+            baHandle.style.left = percentage + '%';
+        }
+
+        // Eventos de mouse
+        baContainer.addEventListener('mousemove', (e) => {
+            updateSlider(e.clientX);
+        });
+
+        // Eventos de touch para mobile
+        baContainer.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                updateSlider(e.touches[0].clientX);
+            }
+        });
+
+        // --- FAQ ACORDION ---
+        function toggleFaq(item) {
+            try {
+                // Bipe de clique
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.setValueAtTime(500, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch(e){}
+
+            const isActive = item.classList.contains('active');
+            
+            // Fecha todos
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+                i.querySelector('.faq-icon').textContent = '+';
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+                item.querySelector('.faq-icon').textContent = '-';
+            }
+        }
+
+        // --- FUNÇÕES AUXILIARES ---
+        function scrollToCheckout() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.setValueAtTime(550, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } catch(e){}
+
+            document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function triggerMockPurchase() {
+            try {
+                // Vitória arpeggio!
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = audioCtx.currentTime;
+                [330, 440, 550, 660].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.frequency.setValueAtTime(freq, now + (idx * 0.06));
+                    gain.gain.setValueAtTime(0.06, now + (idx * 0.06));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.06) + 0.1);
+                    osc.start(now + (idx * 0.06));
+                    osc.stop(now + (idx * 0.06) + 0.1);
+                });
+            } catch(e){}
+
+            // Redireciona para o checkout real da Kirvano repassando os parâmetros
+            setTimeout(() => {
+                window.location.href = 'https://pay.kirvano.com/9ddbac4b-feae-4205-aab7-f1767ca4712c' + window.location.search;
+            }, 300);
+        }
+    </script>
+</body>
+</html>
